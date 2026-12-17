@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="eg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug Tracking system | Dashboard </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- MOBILE SIDEBAR: appears when the mobile menu button is clicked -->
+            <div class="offcanvas offcanvas-start mobile-sidebar" tabindex="-1" id="mobileSidebar">
+                <div class="offcanvas-header">
+                    <h5 class="fw-bold">Tracewell</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <a href="index.html" class="sidebar-link active">
+                        <i class="bi bi-grid"></i> Dashboard
+                    </a>
+                    <a href="issues.html" class="sidebar-link">
+                        <i class="bi bi-bug"></i> All Issues
+                    </a>
+                    <a href="issues.html?filter=mine" class="sidebar-link">
+                        <i class="bi bi-person"></i> My Assigned Issues
+                    </a>
+                    <a href="#" class="sidebar-link">
+                        <i class="bi bi-bar-chart"></i> Reports
+                    </a>
+                    <a href="#" class="sidebar-link">
+                        <i class="bi bi-gear"></i> Settings
+                    </a>
+                </div>
+            </div>
+            <!-- DESKTOP SIDEBAR -->
+            <aside class="col-lg-2 sidebar d-none d-lg-block">
+                <!-- Application name -->
+                <h4 class="brand">Tracewell</h4>
+                <!-- Sidebar navigation links -->
+                <nav class="sidebar-nav">
+                    <a href="index.html" class="sidebar-link active">
+                        <i class="bi bi-grid"></i> Dashboard
+                    </a>
+                    <a href="issues.html" class="sidebar-link">
+                        <i class="bi bi-bug"></i> All Issues
+                        <span class="sidebar-count">248</span>
+                    </a>
+                    <a href="issues.html?filter=mine" class="sidebar-link">
+                        <i class="bi bi-person"></i> My Assigned Issues
+                        <span class="sidebar-count">9</span>
+                    </a>
+                    <i class="bi bi-person"></i> My Assigned Issues
+                    <span class="sidebar-count">9</span>
+                    </a>
+                    <a href="#" class="sidebar-link">
+                        <i class="bi bi-bar-chart"></i> Reports
+                    </a>
+                    <a href="#" class="sidebar-link">
+                        <i class="bi bi-gear"></i> Settings
+                    </a>
+                </nav>
+            </aside>
+            <!-- MAIN CONTENT -->
+            <main class="col-lg-10 main-content">
+                <!-- TOP BAR -->
+                <header class="topbar">
+                    <div class="d-flex align-items-center gap-3">
+                        <!-- Mobile menu button -->
+                        <button class="btn mobile-menu-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+                        <i class="bi bi-list"></i>
+                    </button>
+                        <!-- Project selector -->
+                        <select class="form-select project-select">
+                        <option>Payments Web App</option>
+                        <option>Mobile Application</option>
+                    </select>
+                        <!-- Search field -->
+                        <div class="search-box">
+                            <i class="bi bi-search"></i>
+                            <input type="text" placeholder="Search by ID or title">
+                        </div>
+                    </div>
+                    <!-- User information -->
+                    <div class="topbar-right">
+                        <button class="btn notification-btn">
+                        <i class="bi bi-bell"></i>
+                        Notifications
+                        <span class="notification-count">3</span>
+                    </button>
+                        <button class="btn profile-btn">
+                        <i class="bi bi-person-circle"></i>
+                        Lina Haddad
+                    </button>
+                    </div>
+                </header>
+                <!-- DASHBOARD HEADING -->
+                <section class="page-heading">
+                    <div>
+                        <h3>Dashboard</h3>
+                        <p>
+                            Release 2.4 is due Dec 24.
+                            <span class="critical-text">
+                            4 critical bugs are still open.
+                        </span>
+                        </p>
+                    </div>
+                    <!-- Navigates to the future Report Bug screen -->
+                    <a href="report-bug.html" class="btn primary-btn">
+                        <i class="bi bi-plus-lg"></i> Report bug
+                    </a>
+                </section>
+                <!-- SUMMARY CARDS -->
+                <section class="row g-3 summary-section">
+                    <!-- Total bugs card -->
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="summary-card">
+                            <div class="card-label">
+                                <i class="bi bi-bug"></i> Total bugs
+                            </div>
+                            <h2>248</h2>
+                            <p>19 reported in the last week</p>
+                        </div>
+                    </div>
+                    <!-- Open bugs card -->
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="summary-card">
+                            <div class="card-label open-label">
+                                <i class="bi bi-exclamation-circle"></i> Open
+                            </div>
+                            <h2>61</h2>
+                            <p>4 critical, 11 unassigned</p>
+                        </div>
+                    </div>
+                    <!-- In progress card -->
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="summary-card">
+                            <div class="card-label progress-label">
+                                <i class="bi bi-clock"></i> In progress
+                            </div>
+                            <h2>37</h2>
+                            <p>9 untouched for over 5 days</p>
+                        </div>
+                    </div>
+                    <!-- Resolved bugs card -->
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="summary-card">
+                            <div class="card-label resolved-label">
+                                <i class="bi bi-check-circle"></i> Resolved
+                            </div>
+                            <h2>150</h2>
+                            <p>25 resolved in the last week</p>
+                        </div>
+                    </div>
+                </section>
+                <!-- CHARTS SECTION -->
+                <section class="row g-3 charts-section">
+                    <!-- DONUT CHART -->
+                    <div class="col-12 col-xl-4">
+                        <div class="content-card chart-card">
+                            <h5>Bugs by status</h5>
+                            <!-- Chart.js will draw the donut inside this canvas -->
+                            <div class="chart-container">
+                                <canvas id="statusChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- LINE CHART -->
+                    <div class="col-12 col-xl-8">
+                        <div class="content-card chart-card">
+                            <h5>Reported vs resolved, last 8 weeks</h5>
+                            <!-- Chart.js will draw the line chart here -->
+                            <div class="chart-container">
+                                <canvas id="weeklyChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- RECENT ISSUES AND ACTIVITY -->
+                <section class="row g-3 bottom-section">
+                    <!-- RECENT ISSUES TABLE -->
+                    <div class="col-12 col-xl-8">
+                        <div class="content-card">
+                            <div class="section-header">
+                                <h5>Recent issues</h5>
+                                <a href="issues.html">View all 248 issues</a>
+                            </div>
+                            <!-- Allows horizontal scrolling on small screens -->
+                            <div class="table-responsive">
+                                <table class="table align-middle issues-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Bug ID</th>
+                                            <th>Issue title</th>
+                                            <th>Priority</th>
+                                            <th>Status</th>
+                                            <th>Assignee</th>
+                                            <th>Reported</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><a href="issue-details.html?id=BUG-248">BUG-248</a></td>
+                                            <td>Card payment charged twice after retry</td>
+                                            <td><span class="priority critical">Critical</span></td>
+                                            <td><span class="status open">Open</span></td>
+                                            <td>Unassigned</td>
+                                            <td>Today</td>
+                                        </tr>
+                                        <tr>
+                                            <td><a href="issue-details.html?id=BUG-247">BUG-247</a></td>
+                                            <td>Refund total ignores partial discounts</td>
+                                            <td><span class="priority high">High</span></td>
+                                            <td><span class="status in-progress">In progress</span></td>
+                                            <td>Omar Nasser</td>
+                                            <td>Today</td>
+                                        </tr>
+                                        <tr>
+                                            <td><a href="issue-details.html?id=BUG-246">BUG-246</a></td>
+                                            <td>Session expires during 3-D Secure step</td>
+                                            <td><span class="priority critical">Critical</span></td>
+                                            <td><span class="status in-progress">In progress</span></td>
+                                            <td>Lina Haddad</td>
+                                            <td>Dec 16</td>
+                                        </tr>
+                                        <tr>
+                                            <td><a href="issue-details.html?id=BUG-245">BUG-245</a></td>
+                                            <td>CSV export drops Arabic characters</td>
+                                            <td><span class="priority medium">Medium</span></td>
+                                            <td><span class="status open">Open</span></td>
+                                            <td>Sara Khalil</td>
+                                            <td>Dec 15</td>
+                                        </tr>
+                                        <tr>
+                                            <td><a href="issue-details.html?id=BUG-244">BUG-244</a></td>
+                                            <td>Webhook retries stop after one failure</td>
+                                            <td><span class="priority high">High</span></td>
+                                            <td><span class="status resolved">Resolved</span></td>
+                                            <td>Yazan Ali</td>
+                                            <td>Dec 14</td>
+                                        </tr>
+                                        <tr>
+                                            <td><a href="issue-details.html?id=BUG-243">BUG-243</a></td>
+                                            <td>Invoice date uses the wrong time zone</td>
+                                            <td><span class="priority medium">Medium</span></td>
+                                            <td><span class="status resolved">Resolved</span></td>
+                                            <td>Omar Nasser</td>
+                                            <td>Dec 13</td>
+                                        </tr>
+                                        <tr>
+                                            <td><a href="issue-details.html?id=BUG-242">BUG-242</a></td>
+                                            <td>Tooltip overlaps the Pay button on mobile</td>
+                                            <td><span class="priority low">Low</span></td>
+                                            <td><span class="status open">Open</span></td>
+                                            <td>Sara Khalil</td>
+                                            <td>Dec 11</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- RECENT ACTIVITY -->
+                    <div class="col-12 col-xl-4">
+                        <div class="content-card activity-card">
+                            <h5>Recent activity</h5>
+                            <div class="activity-item">
+                                <p><strong>Sara</strong> reported <a href="issue-details.html?id=BUG-248">BUG-248</a></p>
+                                <small>12 minutes ago</small>
+                            </div>
+                            <div class="activity-item">
+                                <p><strong>Omar</strong> started work on <a href="issue-details.html?id=BUG-247">BUG-247</a></p>
+                                <small>Open to In progress, 1 hour ago</small>
+                            </div>
+                            <div class="activity-item">
+                                <p><strong>Lina</strong> commented on <a href="issue-details.html?id=BUG-246">BUG-246</a></p>
+                                <small>"Reproduced on staging.", 2 hours ago</small>
+                            </div>
+                            <div class="activity-item">
+                                <p><strong>Lina</strong> assigned to Sara <a href="issue-details.html?id=BUG-245">BUG-245</a></p>
+                                <small>Yesterday</small>
+                            </div>
+                            <div class="activity-item">
+                                <p><strong>Yazan</strong> resolved <a href="issue-details.html?id=BUG-244">BUG-244</a></p>
+                                <small>Yesterday</small>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    <!-- Our custom JavaScript file -->
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
+</body>
+
+</html>
